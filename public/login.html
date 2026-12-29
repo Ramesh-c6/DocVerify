@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In — DocVerify</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <header class="navbar" id="navbar"></header>
+
+  <main class="container-sm">
+    <div class="card">
+      <h1 class="page-title mb-1">Sign in to DocVerify</h1>
+      <p class="page-subtitle mb-2">Access your encrypted document vault or organization portal.</p>
+
+      <div id="login-error" class="form-error hidden"></div>
+
+      <form id="login-form">
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" class="input" required placeholder="you@example.com" autocomplete="email" />
+        </div>
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" class="input" required placeholder="Enter password" autocomplete="current-password" />
+        </div>
+        <button type="submit" class="btn btn-primary btn-block" id="login-btn">Sign In</button>
+      </form>
+
+      <p class="text-sm text-muted mt-2 mb-0" style="text-align:center;">
+        Don&rsquo;t have an account? <a href="/register.html">Create an account</a>
+      </p>
+    </div>
+  </main>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/auth.js"></script>
+</body>
+</html>

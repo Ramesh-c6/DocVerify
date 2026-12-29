@@ -1,0 +1,114 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String   @id @default(cuid())
+  digitalId    String   @unique
+  email        String   @unique
+  passwordHash String
+  fullName     String
+  role         String   @default("USER") // USER | ORGANIZATION | ADMIN
+  orgName      String?
+  orgType      String?  // COLLEGE | COMPANY | GOVERNMENT | OTHER
+  orgVerified  Boolean  @default(false)
+  isActive     Boolean  @default(true)
+  tokenVersion Int      @default(0)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  ownedDocuments    Document[]  @relation("DocumentOwner")
+  issuedDocuments   Document[]  @relation("DocumentIssuer")
+  assignedDocuments Document[]  @relation("DocumentAssignedOrg")
+  verifiedDocuments Document[]  @relation("DocumentVerifier")
+  shareLinks        ShareLink[]
+  auditLogs         AuditLog[]
+}
+
+model Document {
+  id               String    @id @default(cuid())
+  documentId       String    @unique // DV-YYYY-XXXXXXXX
+  title            String
+  category         String    // ID_PROOF | EDUCATION | EMPLOYMENT | GOVERNMENT | CERTIFICATE | OTHER
+  description      String?
+  originalFilename String
+  mimeType         String
+  fileSize         Int
+  storageKey       String    @unique
+  encryptionIv     String
+  encryptionTag    String
+  sha256Hash       String
+  status           String    @default("PENDING") // PENDING | VERIFIED | REJECTED | REVOKED
+  reviewNote       String?
+
+  ownerId       String
+  owner         User    @relation("DocumentOwner", fields: [ownerId], references: [id], onDelete: Cascade)
+  issuerId      String?
+  issuer        User?   @relation("DocumentIssuer", fields: [issuerId], references: [id], onDelete: SetNull)
+  assignedOrgId String?
+  assignedOrg   User?   @relation("DocumentAssignedOrg", fields: [assignedOrgId], references: [id], onDelete: SetNull)
+  verifiedById  String?
+  verifiedBy    User?   @relation("DocumentVerifier", fields: [verifiedById], references: [id], onDelete: SetNull)
+
+  issuedAt   DateTime?
+  verifiedAt DateTime?
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+
+  shareLinks ShareLink[]
+  auditLogs  AuditLog[]
+
+  @@index([ownerId])
+  @@index([assignedOrgId])
+  @@index([issuerId])
+  @@index([status])
+}
+
+model ShareLink {
+  id             String    @id @default(cuid())
+  tokenHash      String    @unique
+  tokenPreview   String
+  documentId     String
+  document       Document  @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  createdById    String
+  createdBy      User      @relation(fields: [createdById], references: [id], onDelete: Cascade)
+  recipientName  String
+  recipientType  String    @default("OTHER") // COLLEGE | COMPANY | GOVERNMENT | OTHER
+  passcodeHash   String?
+  maxViews       Int?
+  viewCount      Int       @default(0)
+  expiresAt      DateTime
+  isRevoked      Boolean   @default(false)
+  revokedAt      DateTime?
+  lastAccessedAt DateTime?
+  createdAt      DateTime  @default(now())
+
+  @@index([documentId])
+  @@index([createdById])
+}
+
+model AuditLog {
+  id         String    @id @default(cuid())
+  actorId    String?
+  actor      User?     @relation(fields: [actorId], references: [id], onDelete: SetNull)
+  actorEmail String?
+  action     String
+  targetType String
+  targetId   String?
+  documentId String?
+  document   Document? @relation(fields: [documentId], references: [id], onDelete: SetNull)
+  ipAddress  String?
+  userAgent  String?
+  details    String?
+  createdAt  DateTime  @default(now())
+
+  @@index([action])
+  @@index([actorId])
+  @@index([documentId])
+  @@index([createdAt])
+}

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Verify Document — DocVerify</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <header class="navbar" id="navbar"></header>
+
+  <main class="container-md">
+    <div class="card mb-2">
+      <h1 class="page-title mb-1">Public Document Verification</h1>
+      <p class="page-subtitle mb-2">Verify the authenticity and cryptographic integrity of any DocVerify document ID.</p>
+      <form id="verify-lookup-form" class="copy-row">
+        <input type="text" id="verify-id-input" class="input mono" placeholder="DV-2026-XXXXXXXX" required />
+        <button type="submit" class="btn btn-primary">Verify</button>
+      </form>
+    </div>
+
+    <div id="verify-result" class="hidden"></div>
+  </main>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/verify.js"></script>
+</body>
+</html>

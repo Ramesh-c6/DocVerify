@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Organization Portal — DocVerify</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <header class="navbar" id="navbar"></header>
+
+  <main class="container">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title" id="org-title">Organization Portal</h1>
+        <p class="page-subtitle">
+          ID: <code id="org-digital-id" class="mono">—</code> &bull;
+          Status: <span id="org-verified-badge"></span>
+        </p>
+      </div>
+    </div>
+
+    <div id="org-unverified-banner" class="banner banner-warning hidden">
+      <div>
+        <strong>Pending Admin Verification:</strong>
+        Your organization account is awaiting approval from a DocVerify administrator.
+        You will be able to review assigned documents and issue pre-verified credentials once approved.
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button type="button" class="tab-btn active" data-tab="queue">Verification Queue</button>
+      <button type="button" class="tab-btn" data-tab="issue">Issue Document</button>
+      <button type="button" class="tab-btn" data-tab="issued">Issued Documents</button>
+    </div>
+
+    <!-- Verification Queue -->
+    <section class="card" id="tab-queue">
+      <div class="card-header">
+        <h2 class="card-title">Documents Assigned for Review</h2>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Document</th>
+              <th>Document ID</th>
+              <th>Owner</th>
+              <th>Status</th>
+              <th>Submitted</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="queue-tbody">
+            <tr><td colspan="6" class="empty-state">Loading queue...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Issue Document -->
+    <section class="card hidden" id="tab-issue">
+      <h2 class="card-title mb-1">Issue Pre-Verified Document</h2>
+      <p class="text-sm text-muted mb-2">
+        Directly issue a verified certificate, transcript, or employment letter to a user&rsquo;s email or Digital ID.
+      </p>
+      <div id="issue-error" class="form-error hidden"></div>
+      <form id="issue-form" style="max-width:600px;">
+        <div class="form-group">
+          <label for="issue-recipient">Recipient Email or Digital ID</label>
+          <input type="text" id="issue-recipient" class="input" required placeholder="alice@example.com or UID-XXXXXXXX" />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="issue-title">Document Title</label>
+            <input type="text" id="issue-title" class="input" required placeholder="B.Sc. Computer Science Degree" />
+          </div>
+          <div class="form-group">
+            <label for="issue-category">Category</label>
+            <select id="issue-category" class="select">
+              <option value="EDUCATION">Education</option>
+              <option value="CERTIFICATE">Certificate</option>
+              <option value="EMPLOYMENT">Employment</option>
+              <option value="GOVERNMENT">Government</option>
+              <option value="ID_PROOF">ID Proof</option>
+              <option value="OTHER">Other</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="issue-desc">Notes (Optional)</label>
+          <textarea id="issue-desc" class="textarea" placeholder="Graduating class, reference number, etc."></textarea>
+        </div>
+        <div class="form-group">
+          <label for="issue-file">Document File (PDF, PNG, JPEG, WebP &bull; max 10 MB)</label>
+          <input type="file" id="issue-file" class="input" accept=".pdf,.png,.jpg,.jpeg,.webp" required />
+        </div>
+        <button type="submit" class="btn btn-success" id="issue-submit-btn">Issue Verified Document</button>
+      </form>
+    </section>
+
+    <!-- Issued Documents -->
+    <section class="card hidden" id="tab-issued">
+      <div class="card-header">
+        <h2 class="card-title">Documents Issued by Your Organization</h2>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Document</th>
+              <th>Document ID</th>
+              <th>Recipient</th>
+              <th>Status</th>
+              <th>Issued At</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="issued-tbody">
+            <tr><td colspan="6" class="empty-state">Loading issued documents...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- Review Modal -->
+  <div class="modal-backdrop hidden" id="review-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 class="modal-title" id="review-modal-title">Review Document</h2>
+        <button type="button" class="modal-close" data-close-modal="review-modal">&times;</button>
+      </div>
+      <div id="review-error" class="form-error hidden"></div>
+      <form id="review-form">
+        <input type="hidden" id="review-doc-id" />
+        <input type="hidden" id="review-decision" />
+        <p class="text-sm text-muted" id="review-summary"></p>
+        <div class="form-group">
+          <label for="review-note">Review Note (Optional)</label>
+          <textarea id="review-note" class="textarea" placeholder="Reason or verification reference..."></textarea>
+        </div>
+        <div class="btn-group" style="width:100%; justify-content:flex-end;">
+          <button type="button" class="btn btn-outline" data-close-modal="review-modal">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="review-submit-btn">Confirm</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/org.js"></script>
+</body>
+</html>

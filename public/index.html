@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DocVerify — Digital Identity & Document Verification</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <header class="navbar" id="navbar"></header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <h1>Trusted Digital Identity &amp; Document Verification</h1>
+        <p>
+          Store encrypted certificates and ID proofs, generate tamper-evident QR codes,
+          verify authenticity in seconds, and share securely with time-limited, passcode-protected links.
+        </p>
+        <div class="hero-actions">
+          <a href="/register.html" class="btn btn-primary btn-lg">Get Started Free</a>
+          <a href="/login.html" class="btn btn-outline btn-lg">Sign In</a>
+        </div>
+      </div>
+
+      <div class="verify-box">
+        <h2>Instant Document Verification</h2>
+        <p>Enter a unique Document ID printed on a certificate or scanned from its QR code.</p>
+        <form id="quick-verify-form">
+          <div class="form-group">
+            <label for="quick-doc-id">Document ID</label>
+            <input
+              type="text"
+              id="quick-doc-id"
+              class="input mono"
+              placeholder="DV-2026-XXXXXXXX"
+              required
+              autocomplete="off"
+            />
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Verify Authenticity</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+    <div class="grid-3 mt-2">
+      <div class="card">
+        <div class="feature-icon">01</div>
+        <h3 class="card-title mb-1">Encrypted Vault Storage</h3>
+        <p class="text-muted text-sm mb-0">
+          Every PDF or image proof is fingerprinted with SHA-256 and encrypted at rest using
+          AES-256-GCM before touching disk.
+        </p>
+      </div>
+      <div class="card">
+        <div class="feature-icon">02</div>
+        <h3 class="card-title mb-1">QR &amp; Hybrid Verification</h3>
+        <p class="text-muted text-sm mb-0">
+          Self-uploaded documents enter review while verified colleges, companies, and government
+          agencies can approve or issue pre-verified credentials directly.
+        </p>
+      </div>
+      <div class="card">
+        <div class="feature-icon">03</div>
+        <h3 class="card-title mb-1">Controlled Sharing &amp; Audits</h3>
+        <p class="text-muted text-sm mb-0">
+          Share with expiry windows, optional passcodes, view limits, and instant revocation.
+          Every verification and access is recorded in the audit log.
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    DocVerify &bull; Digital Identity &amp; Document Verification Platform
+  </footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/index.js"></script>
+</body>
+</html>

@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Document Vault — DocVerify</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <header class="navbar" id="navbar"></header>
+
+  <main class="container">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">My Document Vault</h1>
+        <p class="page-subtitle">
+          Digital ID: <code id="user-digital-id" class="mono">—</code>
+          <button type="button" class="btn btn-outline btn-sm" id="copy-digital-id" style="margin-left:0.4rem;">Copy</button>
+        </p>
+      </div>
+      <button type="button" class="btn btn-primary" id="open-upload-btn">+ Upload Document</button>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Total Documents</div>
+        <div class="kpi-value" id="stat-total">0</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Verified</div>
+        <div class="kpi-value" id="stat-verified" style="color:var(--success);">0</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Pending Review</div>
+        <div class="kpi-value" id="stat-pending" style="color:var(--warning);">0</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Active Share Links</div>
+        <div class="kpi-value" id="stat-shares" style="color:var(--primary);">0</div>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button type="button" class="tab-btn active" data-tab="docs">My Documents</button>
+      <button type="button" class="tab-btn" data-tab="shares">Shared Links</button>
+    </div>
+
+    <!-- Documents Tab -->
+    <section class="card" id="tab-docs">
+      <div class="filter-bar">
+        <input type="text" id="doc-search" class="input" placeholder="Search title or Document ID..." />
+        <select id="doc-status-filter" class="select">
+          <option value="">All Statuses</option>
+          <option value="VERIFIED">Verified</option>
+          <option value="PENDING">Pending</option>
+          <option value="REJECTED">Rejected</option>
+          <option value="REVOKED">Revoked</option>
+        </select>
+        <select id="doc-cat-filter" class="select">
+          <option value="">All Categories</option>
+          <option value="ID_PROOF">ID Proof</option>
+          <option value="EDUCATION">Education</option>
+          <option value="EMPLOYMENT">Employment</option>
+          <option value="GOVERNMENT">Government</option>
+          <option value="CERTIFICATE">Certificate</option>
+          <option value="OTHER">Other</option>
+        </select>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Document</th>
+              <th>Document ID</th>
+              <th>Category</th>
+              <th>Status</th>
+              <th>Issuer / Reviewer</th>
+              <th>Uploaded</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="docs-tbody">
+            <tr><td colspan="7" class="empty-state">Loading documents...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Share Links Tab -->
+    <section class="card hidden" id="tab-shares">
+      <div class="card-header">
+        <h2 class="card-title">Manage Time-Limited Share Links</h2>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Document</th>
+              <th>Recipient</th>
+              <th>Protection</th>
+              <th>Views</th>
+              <th>Expires</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="shares-tbody">
+            <tr><td colspan="7" class="empty-state">Loading share links...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- Upload Modal -->
+  <div class="modal-backdrop hidden" id="upload-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 class="modal-title">Upload Document</h2>
+        <button type="button" class="modal-close" data-close-modal="upload-modal">&times;</button>
+      </div>
+      <div id="upload-error" class="form-error hidden"></div>
+      <form id="upload-form">
+        <div class="form-group">
+          <label for="upload-title">Document Title</label>
+          <input type="text" id="upload-title" class="input" required placeholder="e.g., Bachelor of Science Degree" />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="upload-category">Category</label>
+            <select id="upload-category" class="select" required>
+              <option value="CERTIFICATE">Certificate</option>
+              <option value="ID_PROOF">ID Proof</option>
+              <option value="EDUCATION">Education</option>
+              <option value="EMPLOYMENT">Employment</option>
+              <option value="GOVERNMENT">Government</option>
+              <option value="OTHER">Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="upload-org">Assign Reviewer (Optional)</label>
+            <select id="upload-org" class="select">
+              <option value="">Admin Review (Default)</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="upload-desc">Description (Optional)</label>
+          <textarea id="upload-desc" class="textarea" placeholder="Add brief notes for the reviewer..."></textarea>
+        </div>
+        <div class="form-group">
+          <label for="upload-file">Document File (PDF, PNG, JPEG, WebP &bull; max 10 MB)</label>
+          <div class="dropzone" id="upload-dropzone">
+            <div class="text-sm text-muted">Drag &amp; drop a file here, or choose below</div>
+            <input type="file" id="upload-file" accept=".pdf,.png,.jpg,.jpeg,.webp" required />
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block" id="upload-submit-btn">Encrypt &amp; Upload</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- QR Modal -->
+  <div class="modal-backdrop hidden" id="qr-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 class="modal-title">Verification QR Code</h2>
+        <button type="button" class="modal-close" data-close-modal="qr-modal">&times;</button>
+      </div>
+      <div class="qr-preview-box">
+        <img id="qr-image" src="" alt="Document QR Code" />
+        <div class="mt-1"><strong id="qr-doc-title"></strong></div>
+        <div class="mono text-sm text-muted" id="qr-doc-id"></div>
+      </div>
+      <div class="form-group">
+        <label>Public Verification URL</label>
+        <div class="copy-row">
+          <input type="text" id="qr-verify-url" class="input" readonly />
+          <button type="button" class="btn btn-outline btn-sm" id="qr-copy-url">Copy</button>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>SHA-256 Integrity Fingerprint</label>
+        <input type="text" id="qr-hash" class="input mono text-sm" readonly />
+      </div>
+      <div class="btn-group" style="width:100%; justify-content:flex-end;">
+        <a id="qr-download-link" class="btn btn-outline" download>Download QR PNG</a>
+        <a id="qr-open-verify" class="btn btn-primary" target="_blank" rel="noopener">Open Verify Page</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Share Modal -->
+  <div class="modal-backdrop hidden" id="share-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 class="modal-title">Create Secure Share Link</h2>
+        <button type="button" class="modal-close" data-close-modal="share-modal">&times;</button>
+      </div>
+
+      <div id="share-form-view">
+        <p class="text-sm text-muted mt-0 mb-2">Sharing: <strong id="share-doc-name"></strong></p>
+        <div id="share-error" class="form-error hidden"></div>
+        <form id="share-form">
+          <input type="hidden" id="share-doc-id" />
+          <div class="form-row">
+            <div class="form-group">
+              <label for="share-recipient">Recipient Name</label>
+              <input type="text" id="share-recipient" class="input" required placeholder="e.g., MIT Admissions" />
+            </div>
+            <div class="form-group">
+              <label for="share-recipient-type">Recipient Type</label>
+              <select id="share-recipient-type" class="select">
+                <option value="COLLEGE">College / University</option>
+                <option value="COMPANY">Company / Employer</option>
+                <option value="GOVERNMENT">Government Agency</option>
+                <option value="OTHER">Other</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="share-expires">Link Expiration</label>
+              <select id="share-expires" class="select">
+                <option value="1h">1 Hour</option>
+                <option value="24h" selected>24 Hours</option>
+                <option value="7d">7 Days</option>
+                <option value="30d">30 Days</option>
+                <option value="custom">Custom Date</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="share-max-views">Max Views (Optional)</label>
+              <input type="number" id="share-max-views" class="input" min="1" max="1000" placeholder="Unlimited" />
+            </div>
+          </div>
+          <div class="form-group hidden" id="share-custom-expiry-group">
+            <label for="share-custom-expiry">Custom Expiration Date &amp; Time</label>
+            <input type="datetime-local" id="share-custom-expiry" class="input" />
+          </div>
+          <div class="form-group">
+            <label for="share-passcode">Passcode Protection (Optional)</label>
+            <input type="password" id="share-passcode" class="input" minlength="4" maxlength="32" placeholder="4–32 characters (leave blank for none)" />
+            <div class="form-hint">Recipients must enter this passcode before downloading. Stored hashed with bcrypt.</div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block" id="share-submit-btn">Generate Share Link</button>
+        </form>
+      </div>
+
+      <div id="share-result-view" class="hidden">
+        <div class="banner banner-success text-sm">
+          Share link generated! Copy it now — for security, the raw link is not stored and won&rsquo;t be shown again.
+        </div>
+        <div class="form-group">
+          <label>Share URL</label>
+          <div class="copy-row">
+            <input type="text" id="share-created-url" class="input" readonly />
+            <button type="button" class="btn btn-primary btn-sm" id="share-copy-created">Copy</button>
+          </div>
+        </div>
+        <div class="form-hint mb-2" id="share-created-summary"></div>
+        <button type="button" class="btn btn-outline btn-block" data-close-modal="share-modal">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>

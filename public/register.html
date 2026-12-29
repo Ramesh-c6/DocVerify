@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create Account — DocVerify</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <header class="navbar" id="navbar"></header>
+
+  <main class="container-sm">
+    <div class="card">
+      <h1 class="page-title mb-1">Create your account</h1>
+      <p class="page-subtitle mb-2">Register as an individual or as a verifying/issuing organization.</p>
+
+      <div class="tabs" style="width:100%; display:grid; grid-template-columns:1fr 1fr;">
+        <button type="button" class="tab-btn active" data-account-type="USER">Individual</button>
+        <button type="button" class="tab-btn" data-account-type="ORGANIZATION">Organization</button>
+      </div>
+
+      <div id="register-error" class="form-error hidden"></div>
+
+      <form id="register-form">
+        <input type="hidden" id="accountType" value="USER" />
+
+        <div class="form-group">
+          <label for="fullName" id="fullNameLabel">Full Name</label>
+          <input type="text" id="fullName" class="input" required placeholder="Alice Johnson" />
+        </div>
+
+        <div id="org-fields" class="hidden">
+          <div class="form-group">
+            <label for="orgName">Organization Name</label>
+            <input type="text" id="orgName" class="input" placeholder="Metro University" />
+          </div>
+          <div class="form-group">
+            <label for="orgType">Organization Type</label>
+            <select id="orgType" class="select">
+              <option value="COLLEGE">College / University</option>
+              <option value="COMPANY">Company / Employer</option>
+              <option value="GOVERNMENT">Government Agency</option>
+              <option value="OTHER">Other</option>
+            </select>
+          </div>
+          <div class="banner banner-info text-sm">
+            New organizations require administrator verification before issuing or approving documents.
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" class="input" required placeholder="you@example.com" autocomplete="email" />
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" class="input" required placeholder="At least 8 chars, letters & numbers" autocomplete="new-password" />
+          <div class="form-hint">Minimum 8 characters including at least one letter and one number.</div>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block" id="register-btn">Create Account</button>
+      </form>
+
+      <p class="text-sm text-muted mt-2 mb-0" style="text-align:center;">
+        Already registered? <a href="/login.html">Sign in</a>
+      </p>
+    </div>
+  </main>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/auth.js"></script>
+</body>
+</html>
